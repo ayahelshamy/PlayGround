@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080e17">
+  <title>FRONTIER — Claim the grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Frontier home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>FRONTIER<span class="brand-dot">.</span></span></a>
+      <div class="season"><span class="live-dot"></span> SEASON 04 <span class="season-divider">/</span> NEON FRONT</div>
+      <button class="icon-btn sound-toggle" id="soundBtn" aria-label="Toggle sound" title="Toggle sound">♫</button>
+    </header>
+
+    <section class="game-layout">
+      <aside class="side-column left-side">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE ARENA</div>
+        <h1>MAKE<br>YOUR <span>MARK.</span></h1>
+        <p class="intro">Every inch is a risk.<br>Every loop is a land grab.</p>
+        <div class="objective-card">
+          <div class="card-label">MISSION</div>
+          <div class="mission-main"><span class="target-icon">◎</span><span>Claim <b>35%</b> of the arena</span></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <div class="progress-label"><span id="claimText">0.0% CLAIMED</span><span>35% GOAL</span></div>
+        </div>
+        <div class="tip-card"><span class="tip-star">✳</span><div><b>STAY SHARP</b><p>Your trail is vulnerable<br>until you close the loop.</p></div></div>
+      </aside>
+
+      <section class="arena-column" aria-label="Game arena">
+        <div class="arena-topline">
+          <div class="match-label"><span class="match-pulse"></span><span id="matchStatus">LIVE MATCH</span><span class="match-code">#NF-0428</span></div>
+          <div class="match-clock"><span class="clock-icon">◷</span><span id="timer">01:30</span><span class="clock-life" id="lifeText">♥ 3</span></div>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="gameCanvas" aria-label="Territory capture game board"></canvas>
+          <div class="canvas-vignette"></div>
+          <div class="start-overlay" id="startOverlay">
+            <div class="start-panel">
+              <div class="panel-kicker"><span></span> SOLO SHOWDOWN <span></span></div>
+              <h2>THE GRID<br>IS <em>YOURS.</em></h2>
+              <p>Draw a loop. Claim the space.<br>Don't let them cut your trail.</p>
+              <button class="play-button" id="playBtn"><span>ENTER THE ARENA</span><b>↗</b></button>
+              <div class="panel-foot"><span>WASD / ARROWS</span><span>•</span><span>SPACE TO PAUSE</span></div>
+            </div>
+          </div>
+          <div class="toast" id="toast"></div>
+          <div class="gameover-overlay hidden" id="gameoverOverlay">
+            <div class="start-panel result-panel"><div class="panel-kicker"><span></span> MATCH COMPLETE <span></span></div><h2 id="resultTitle">NICE RUN.</h2><p id="resultCopy">You made your mark.</p><button class="play-button" id="againBtn"><span>RUN IT BACK</span><b>↻</b></button></div>
+          </div>
+        </div>
+        <div class="arena-bottomline">
+          <div class="legend"><span class="legend-item"><i class="legend-player"></i> YOU</span><span class="legend-item"><i class="legend-rival"></i> RIVALS</span><span class="legend-item"><i class="legend-neutral"></i> OPEN GRID</span></div>
+          <button class="pause-btn" id="pauseBtn"><span class="pause-symbol">Ⅱ</span> <span id="pauseLabel">PAUSE</span></button>
+        </div>
+        <div class="mobile-controls" aria-label="Touch controls">
+          <button data-dir="up" aria-label="Move up">▲</button><div><button data-dir="left" aria-label="Move left">◀</button><button data-dir="down" aria-label="Move down">▼</button><button data-dir="right" aria-label="Move right">▶</button></div>
+        </div>
+      </section>
+
+      <aside class="side-column right-side">
+        <div class="eyebrow"><span class="eyebrow-line"></span> LIVE RANKING</div>
+        <div class="rank-head"><span>PLAYER</span><span>LAND</span></div>
+        <div id="rankList" class="rank-list"></div>
+        <div class="stat-divider"></div>
+        <div class="stat-block"><div class="stat-label">YOUR TERRITORY</div><div class="stat-number"><span id="territoryNumber">0.0</span><small>%</small></div><div class="stat-sub"><span class="stat-spark">↗</span> <span id="territoryCells">0 cells secured</span></div></div>
+        <div class="stat-block trail-stat"><div class="stat-label">CURRENT STREAK</div><div class="streak-row"><strong id="streakNumber">0</strong><span>cells</span><span class="streak-flame">✦</span></div><div class="stat-sub">Close the loop to bank it</div></div>
+        <div class="mini-callout"><span>✦</span><div><b>QUICK TIP</b><p>Bigger loops mean<br>bigger scores.</p></div></div>
+      </aside>
+    </section>
+    <footer class="footer"><span>FRONTIER <span class="footer-dot">•</span> NEON FRONTIER PROTOCOL</span><span>BUILT TO TAKE SPACE <b>↗</b></span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
